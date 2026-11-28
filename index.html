@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/hardware-backdoors.png" />
     <link rel="icon" href="assets/robbin-robin-emblem.png?v=20260803h" />
-    <link rel="stylesheet" href="assets/site.css?v=hub1" />
+    <link rel="stylesheet" href="assets/site.css?v=hub2" />
     <script src="assets/site.js?v=hub1" defer></script>
     <title>DNN Backdoors in Hardware · ROBBIN and BridgeHammer</title>
   </head>
@@ -217,16 +217,39 @@
 }</code></pre></div>
           </div>
         </section>
-        <section class="tab-panel bridge-page" id="bridgehammer" data-project="bridgehammer" aria-label="BridgeHammer overview" tabindex="0" hidden>
-          <header class="project-title"><p class="kicker">To appear at DATE 2027</p>
-            <h1>BridgeHammer</h1><p class="subtitle">DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer</p>
-          </header>
-          <div class="bridge-overview">
-            <div><h2>Two processors share one copy of the weights</h2>
-              <p>ROBBIN examined model weights used for CPU inference. BridgeHammer follows the same weights across a processor boundary. In a zero-copy deployment, the host loads a model into DRAM and the integrated GPU reads those weights directly. A change in host memory can therefore affect the model the GPU executes.</p>
-              <p>Yufei Wang, Saion K. Roy, and Yunsi Fei tested this on an Intel CPU–iGPU system using OpenVINO.</p>
-              <a class="project-cta" href="#bridgehammer-method">Explore the method <span aria-hidden="true">→</span></a></div>
-            <figure><img width="900" height="300" src="assets/figures/bridgehammer-hardware.png" alt="CPU and iGPU connected to the same model weights in DRAM." /><figcaption>Zero-copy inference gives the iGPU access to weights in host memory.</figcaption></figure>
+        <section class="tab-panel overview-panel bridge-overview-panel" id="bridgehammer" data-project="bridgehammer" aria-label="BridgeHammer overview" tabindex="0" hidden>
+          <div class="overview-copy">
+            <p class="kicker">To appear at DATE 2027</p>
+            <h1><span>BridgeHammer</span><br />DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer</h1>
+            <p class="lead">The CPU and integrated GPU share one copy of the model weights. A Rowhammer fault on the CPU side can change what the GPU predicts.</p>
+            <p class="authors">Yufei Wang, Saion K. Roy, and Yunsi Fei</p>
+            <p class="affiliation">Northeastern University</p>
+            <div class="actions">
+              <a class="primary-action" href="#bridgehammer-method">Explore the method</a>
+              <a class="secondary-action" href="https://arxiv.org/pdf/2611.34684">Read the paper ↗</a>
+              <a class="secondary-action" href="https://github.com/Yufei-Wang99/BridgeHammer">View code ↗</a>
+            </div>
+          </div>
+
+          <div class="overview-visual">
+            <div class="emblem-showcase">
+              <img src="assets/bridgehammer-emblem.png" width="690" height="690" alt="BridgeHammer emblem. A CPU and an integrated GPU flank a bridge of memory cells, with one fractured gold cell at its center." />
+              <div><strong>A fault in shared DRAM</strong><span>The gold cell marks a changed weight. With zero-copy inference, the iGPU reads that weight directly from host memory.</span></div>
+            </div>
+            <figure class="paper-card">
+              <div class="bridge-example">
+                <img src="assets/figures/bridgehammer-standard.png" width="620" height="365" alt="With the original weights, the clean airplane image is classified as an airplane." />
+                <img src="assets/figures/bridgehammer-triggered.png" width="620" height="365" alt="With changed weights, the airplane carrying the trigger is classified as a bird." />
+              </div>
+              <figcaption><strong>Inference on the iGPU</strong><span>Clean and triggered inputs in the example from <a href="https://arxiv.org/pdf/2611.34684#page=3">Figure 1</a>.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="metric-strip" aria-label="Evaluation highlights on one Intel CPU–iGPU platform">
+            <div><strong>88.9%</strong><span>Average attack success</span></div>
+            <div><strong>86.3%</strong><span>Average clean accuracy</span></div>
+            <div><strong>3 networks</strong><span>ResNet-20, VGG-16, ResNet-50</span></div>
+            <div><strong>INT8 + FP32</strong><span>Six configurations in OpenVINO</span></div>
           </div>
         </section>
         <section class="tab-panel bridge-page" id="bridgehammer-method" data-project="bridgehammer" aria-label="BridgeHammer method" tabindex="0" hidden>

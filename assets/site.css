@@ -248,9 +248,7 @@ html, body { height: auto; min-height: 100%; overflow: visible; }
 .bridge-theme .kicker, .bridge-page .kicker, .bridge-page .project-cta, .bridge-theme .project-cta { color: #215e58; }
 .project-title { margin-bottom: 22px; }
 .project-title h1 { font-size: clamp(2.25rem,4.4vw,4rem); max-width: 25ch; }
-.bridge-overview, .pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,3vw,42px); align-items: start; }
-.bridge-overview { border-top: 1px solid var(--line); padding-top: 30px; }
-.bridge-overview h2 { font-size: clamp(1.5rem,2.5vw,2.25rem); line-height: 1.12; font-weight: 500; }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,3vw,42px); align-items: start; }
 .bridge-page figure { margin: 0; }
 .bridge-page figure img { width: 100%; height: auto; border-radius: 12px; }
 .bridge-page figcaption, .figure-note { font-size: .96rem; color: #57515a; margin-top: 12px; }
@@ -274,8 +272,18 @@ html, body { height: auto; min-height: 100%; overflow: visible; }
   .hub-brand { padding-bottom: 3px; }
   .project-links a { padding-block: 10px; }
   .section-links { column-gap: 15px; }
-  .bridge-overview, .pair { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; }
   .metrics th, .metrics td { padding: 9px 6px; font-size: .86rem; }
   .metrics th:first-child { white-space: nowrap; }
   .panel-heading { height: auto; }
+}
+
+.bridge-overview-panel { --violet: #215e58; --plum: #164b45; }
+.bridge-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bridge-example img { width: 100%; height: auto; border-radius: 8px; }
+@media (max-width: 560px) {
+  .bridge-overview-panel .emblem-showcase { flex-direction: column; text-align: center; }
+  .bridge-overview-panel .emblem-showcase > div { max-width: 36ch; }
+  .bridge-example { grid-template-columns: 1fr; }
+  .bridge-overview-panel figcaption { flex-direction: column; gap: 4px; }
 }
