@@ -160,6 +160,9 @@ code { font: 500 var(--text-xs)/1.58 ui-monospace, SFMono-Regular, Menlo, Consol
 .paper-meta { position: relative; padding: 28px; overflow: hidden; background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(245,237,247,.9)); border: 1px solid var(--line); border-radius: var(--radius); }
 .paper-meta h2 { max-width: 720px; margin-bottom: 24px; font-family: inherit; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
 .paper-meta .venue { max-width: 590px; margin: 9px 0 24px; color: var(--muted); font-size: var(--text-sm); }
+.related-panel { overflow-y: auto; }
+.related-panel .paper-meta { max-width: 820px; margin: 0 auto; }
+.related-panel .authors { margin-bottom: 1.25em; }
 .paper-emblem { position: absolute; right: -35px; bottom: -55px; width: min(34%, 250px); opacity: .12; }
 .abstract-card { padding: 28px; box-shadow: none; }
 .abstract-card p { color: var(--muted); font-size: var(--text-sm); }
