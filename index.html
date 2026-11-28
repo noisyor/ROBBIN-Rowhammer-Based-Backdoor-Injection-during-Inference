@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/robbin-og.png?v=20261108a" />
     <link rel="icon" href="assets/robbin-robin-emblem.png?v=20260803h" />
-    <link rel="stylesheet" href="assets/site.css?v=20260803j" />
+    <link rel="stylesheet" href="assets/site.css?v=20261128" />
     <script src="assets/site.js?v=20260803c" defer></script>
     <title>ROBBIN · Rowhammer-Based Backdoor Injection during Inference</title>
   </head>
@@ -35,6 +35,7 @@
           <button type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false" data-tab="method">Method</button>
           <button type="button" role="tab" id="tab-results" aria-controls="results" aria-selected="false" data-tab="results">Results</button>
           <button type="button" role="tab" id="tab-paper" aria-controls="paper" aria-selected="false" data-tab="paper">Paper</button>
+          <button type="button" role="tab" id="tab-bridgehammer" aria-controls="bridgehammer" aria-selected="false" data-tab="bridgehammer">BridgeHammer</button>
         </nav>
 
         <a class="github-link" href="https://github.com/noisyor/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference">GitHub <span aria-hidden="true">↗</span></a>
@@ -195,6 +196,19 @@
   year      = {2026}
 }</code></pre><p>Final proceedings details will replace this citation.</p></div>
           </div>
+        </section>
+        <section class="tab-panel related-panel" id="bridgehammer" role="tabpanel" aria-labelledby="tab-bridgehammer" tabindex="0" hidden>
+          <article class="paper-meta">
+            <p class="kicker">Related paper · Accepted at DATE 2027</p>
+            <h2>BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer</h2>
+            <p class="authors">Yufei Wang, Saion K. Roy, and Yunsi Fei</p>
+            <p>ROBBIN examines how faults in DRAM affect neural network inference. BridgeHammer asks what happens when a CPU and an integrated GPU share that memory. On an Intel system running OpenVINO, the authors show that changes to model weights in shared memory can alter predictions on the GPU.</p>
+            <p>Across three networks evaluated in both INT8 and FP32, BridgeHammer averaged 88.9% attack success on triggered inputs and 86.3% accuracy on clean inputs.</p>
+            <div class="actions">
+              <a class="primary-action" href="https://arxiv.org/pdf/2611.34684">Read the paper (PDF) ↗</a>
+              <a class="secondary-action" href="https://github.com/Yufei-Wang99/BridgeHammer">BridgeHammer on GitHub ↗</a>
+            </div>
+          </article>
         </section>
       </main>
     </div>
