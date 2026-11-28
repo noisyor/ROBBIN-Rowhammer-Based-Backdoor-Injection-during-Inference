@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/hardware-backdoors.png" />
     <link rel="icon" href="assets/robbin-robin-emblem.png?v=20260803h" />
-    <link rel="stylesheet" href="assets/site.css?v=method-figures" />
+    <link rel="stylesheet" href="assets/site.css?v=project-emblems" />
     <script src="assets/site.js?v=hub1" defer></script>
     <title>DNN Backdoors in Hardware · ROBBIN and BridgeHammer</title>
   </head>
@@ -47,15 +47,21 @@
           <div class="project-grid">
             <article class="project-card">
               <img width="900" height="300" src="assets/figures/robbin-hardware.png" alt="Three DDR4 modules with different fault locations." />
-              <div><p class="kicker">Published at ICCAD 2026</p>
-              <h2><a href="#robbin">ROBBIN</a></h2>
+              <div>
+                <header class="project-card-heading">
+                  <img src="assets/robbin-robin-emblem.png?v=20260803h" width="104" height="104" alt="" />
+                  <div><p class="kicker">Published at ICCAD 2026</p><h2><a href="#robbin">ROBBIN</a></h2></div>
+                </header>
               <p>Which backdoors can a particular DRAM chip realize? ROBBIN connects the faults measured on three DDR4 devices to changes in the predictions of a network running on the CPU.</p>
               <a class="project-cta" href="#robbin">Explore ROBBIN <span aria-hidden="true">→</span></a></div>
             </article>
             <article class="project-card bridge-theme">
               <img width="900" height="300" src="assets/figures/bridgehammer-hardware.png" alt="A CPU and integrated GPU access one shared set of model weights." />
-              <div><p class="kicker">To appear at DATE 2027</p>
-              <h2><a href="#bridgehammer">BridgeHammer</a></h2>
+              <div>
+                <header class="project-card-heading">
+                  <img src="assets/bridgehammer-emblem.png?v=3" width="104" height="104" alt="" />
+                  <div><p class="kicker">To appear at DATE 2027</p><h2><a href="#bridgehammer">BridgeHammer</a></h2></div>
+                </header>
               <p>What happens when inference moves to an integrated GPU? BridgeHammer shows how a fault on the CPU side can affect the GPU’s predictions when both processors share model weights.</p>
               <a class="project-cta" href="#bridgehammer">Explore BridgeHammer <span aria-hidden="true">→</span></a></div>
             </article>
@@ -233,7 +239,7 @@
 
           <div class="overview-visual">
             <div class="emblem-showcase">
-              <img src="assets/bridgehammer-emblem.png?v=2" width="690" height="690" alt="BridgeHammer emblem. A CPU and an integrated GPU flank a bridge of memory cells, with one fractured gold cell at its center." />
+              <img src="assets/bridgehammer-emblem.png?v=3" width="690" height="690" alt="BridgeHammer emblem. A CPU and an integrated GPU flank a bridge of memory cells, with one fractured gold cell at its center." />
               <div><strong>A fault in shared DRAM</strong><span>The gold cell marks a changed weight. With zero-copy inference, the iGPU reads that weight directly from host memory.</span></div>
             </div>
             <figure class="paper-card">

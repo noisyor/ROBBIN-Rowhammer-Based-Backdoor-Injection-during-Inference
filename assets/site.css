@@ -242,6 +242,10 @@ html, body { height: auto; min-height: 100%; overflow: visible; }
 .project-card > img { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
 .project-card > div { display: flex; flex-direction: column; flex: 1; padding: clamp(20px,2.3vw,32px); }
 .project-card h2 { font-size: clamp(1.9rem,3vw,2.7rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 500; margin: 0 0 10px; }
+.project-card-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 16px; }
+.project-card-heading img { width: clamp(78px, 8vw, 104px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.project-card-heading h2 { margin: 0; }
+.project-card-heading .kicker { margin: 0 0 4px; }
 .project-card h2 a { text-decoration: none; }
 .project-card p:not(.kicker) { margin-bottom: 20px; color: #4c4450; }
 .project-cta { color: var(--plum); font-weight: 600; margin-top: auto; text-underline-offset: 4px; }
