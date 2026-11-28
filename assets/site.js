@@ -100,46 +100,38 @@ python main_32bit_mvm.py`
     }
   };
 
-  const tabs = [...document.querySelectorAll("[data-tab]")];
-  const panels = [...document.querySelectorAll(".tab-panel")];
+  const panels = Array.from(document.querySelectorAll("main > section[data-project]"));
+  const projectLinks = document.querySelectorAll("[data-project-link]");
+  const sectionMenus = document.querySelectorAll("[data-sections]");
 
-  function activateTab(id, updateHash = true) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    tabs.forEach((tab) => {
-      const active = tab.dataset.tab === id;
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
-    panels.forEach((panel) => { panel.hidden = panel.id !== id; });
-    document.querySelector(".tab-content")?.scrollTo(0, 0);
+  function showSection(moveFocus) {
+    const id = location.hash.slice(1);
+    if (id === "tab-content") return;
+    const panel = panels.find(section => section.id === id) || panels[0];
+    for (const section of panels) section.hidden = section !== panel;
+    for (const link of projectLinks) {
+      if (link.dataset.projectLink === panel.dataset.project) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    for (const menu of sectionMenus) {
+      menu.hidden = menu.dataset.sections !== panel.dataset.project;
+      for (const link of menu.querySelectorAll("a")) {
+        if (link.hash === "#" + panel.id) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    document.title = panel.id === "overview"
+      ? "DNN Backdoors in Hardware · ROBBIN and BridgeHammer"
+      : panel.getAttribute("aria-label") + " · DNN Backdoors in Hardware";
+    if (moveFocus) panel.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-    if (updateHash) history.replaceState(null, "", `#${id}`);
   }
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activateTab(tab.dataset.tab));
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      let next = index;
-      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-      if (event.key === "Home") next = 0;
-      if (event.key === "End") next = tabs.length - 1;
-      tabs[next].focus();
-      activateTab(tabs[next].dataset.tab);
-    });
+  document.querySelector(".skip-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("tab-content").focus();
   });
-
-  document.querySelectorAll("[data-tab-link]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      activateTab(link.dataset.tabLink);
-    });
-  });
-
-  window.addEventListener("hashchange", () => activateTab(location.hash.slice(1) || "overview", false));
+  window.addEventListener("hashchange", () => showSection(true));
 
   let profile = "sample";
   let precision = "int8";
@@ -194,6 +186,6 @@ python main_32bit_mvm.py`
     });
   });
 
-  activateTab(location.hash.slice(1) || "overview", false);
+  showSection(false);
   renderQuickstart();
 })();

@@ -4,53 +4,73 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f3f7" />
-    <meta name="description" content="ROBBIN is a hardware-aware inference-time backdoor attack that maps device-specific Rowhammer faults to DNN model pages." />
-    <meta property="og:title" content="ROBBIN · Rowhammer-Based Backdoor Injection during Inference" />
-    <meta property="og:description" content="Use ROBBIN, understand the method, and explore hardware results across three DDR4 devices." />
+    <meta name="description" content="Research on hardware backdoors in deep neural networks. Explore ROBBIN at ICCAD 2026 and BridgeHammer at DATE 2027." />
+    <meta property="og:title" content="DNN Backdoors in Hardware · ROBBIN and BridgeHammer" />
+    <meta property="og:description" content="Research on hardware backdoors in deep neural networks. Explore ROBBIN at ICCAD 2026 and BridgeHammer at DATE 2027." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/" />
-    <meta property="og:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/robbin-og.png?v=20261108a" />
+    <meta property="og:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/hardware-backdoors.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ROBBIN: Rowhammer-Based Backdoor Injection during Inference" />
+    <meta property="og:image:alt" content="ROBBIN and BridgeHammer research on DNN backdoors in hardware" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/robbin-og.png?v=20261108a" />
+    <meta name="twitter:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/hardware-backdoors.png" />
     <link rel="icon" href="assets/robbin-robin-emblem.png?v=20260803h" />
-    <link rel="stylesheet" href="assets/site.css?v=20261128" />
-    <script src="assets/site.js?v=20260803c" defer></script>
-    <title>ROBBIN · Rowhammer-Based Backdoor Injection during Inference</title>
+    <link rel="stylesheet" href="assets/site.css?v=hub1" />
+    <script src="assets/site.js?v=hub1" defer></script>
+    <title>DNN Backdoors in Hardware · ROBBIN and BridgeHammer</title>
   </head>
   <body>
     <a class="skip-link" href="#tab-content">Skip to content</a>
     <div class="app-shell">
-      <header class="site-header">
-        <a class="brand" href="#overview" data-tab-link="overview" aria-label="ROBBIN overview">
-          <img src="assets/robbin-robin-emblem.png?v=20260803h" alt="" />
-          <span><strong>ROBBIN</strong><small>Hardware-aware backdoors</small></span>
-        </a>
-
-        <nav class="site-tabs" role="tablist" aria-label="Project sections">
-          <button type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" data-tab="overview">Overview</button>
-          <button type="button" role="tab" id="tab-use" aria-controls="use" aria-selected="false" data-tab="use">Use ROBBIN</button>
-          <button type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false" data-tab="method">Method</button>
-          <button type="button" role="tab" id="tab-results" aria-controls="results" aria-selected="false" data-tab="results">Results</button>
-          <button type="button" role="tab" id="tab-paper" aria-controls="paper" aria-selected="false" data-tab="paper">Paper</button>
-          <button type="button" role="tab" id="tab-bridgehammer" aria-controls="bridgehammer" aria-selected="false" data-tab="bridgehammer">BridgeHammer</button>
+      <header class="hub-header">
+        <a class="hub-brand" href="#overview"><span aria-hidden="true" class="memory-mark"></span>DNN Backdoors in Hardware</a>
+        <nav class="project-links" aria-label="Projects">
+          <a href="#overview" data-project-link="overview">Overview</a>
+          <a href="#robbin" data-project-link="robbin">ROBBIN</a>
+          <a href="#bridgehammer" data-project-link="bridgehammer">BridgeHammer</a>
         </nav>
-
-        <a class="github-link" href="https://github.com/noisyor/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference">GitHub <span aria-hidden="true">↗</span></a>
       </header>
+      <nav class="section-links" aria-label="ROBBIN sections" data-sections="robbin" hidden>
+        <a href="#robbin">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a><a href="#use">Use ROBBIN</a>
+      </nav>
+      <nav class="section-links" aria-label="BridgeHammer sections" data-sections="bridgehammer" hidden>
+        <a href="#bridgehammer">Overview</a><a href="#bridgehammer-method">Method</a><a href="#bridgehammer-results">Results</a><a href="#bridgehammer-paper">Paper</a>
+      </nav>
 
-      <main id="tab-content" class="tab-content">
-        <section class="tab-panel overview-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      <main tabindex="-1" id="tab-content" class="tab-content">
+        <section class="tab-panel hub-home" id="overview" data-project="overview" aria-label="Research overview" tabindex="0">
+          <header class="hub-intro">
+            <h1>How can a fault in memory change what a neural network sees?</h1>
+            <p>Rowhammer can flip bits in DRAM, where a deep neural network stores its weights. Our work examines when those physical faults can create a backdoor. The network can still recognize ordinary inputs, yet predict a chosen class when a trigger is present.</p>
+          </header>
+          <div class="project-grid">
+            <article class="project-card">
+              <img width="900" height="300" src="assets/figures/robbin-hardware.png" alt="Three DDR4 modules with different fault locations." />
+              <div><p class="kicker">Published at ICCAD 2026</p>
+              <h2><a href="#robbin">ROBBIN</a></h2>
+              <p>Which backdoors can a particular DRAM chip realize? ROBBIN connects the faults measured on three DDR4 devices to changes in the predictions of a network running on the CPU.</p>
+              <a class="project-cta" href="#robbin">Explore ROBBIN <span aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="project-card bridge-theme">
+              <img width="900" height="300" src="assets/figures/bridgehammer-hardware.png" alt="A CPU and integrated GPU access one shared set of model weights." />
+              <div><p class="kicker">To appear at DATE 2027</p>
+              <h2><a href="#bridgehammer">BridgeHammer</a></h2>
+              <p>What happens when inference moves to an integrated GPU? BridgeHammer shows how a fault on the CPU side can affect the GPU’s predictions when both processors share model weights.</p>
+              <a class="project-cta" href="#bridgehammer">Explore BridgeHammer <span aria-hidden="true">→</span></a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel overview-panel" id="robbin" data-project="robbin" aria-label="ROBBIN overview" tabindex="0" hidden>
           <div class="overview-copy">
-            <p class="kicker">ICCAD 2026 · To appear</p>
+            <p class="kicker">Published at ICCAD 2026</p>
             <h1><span>ROBBIN</span><br />Rowhammer-Based Backdoor Injection during Inference</h1>
             <p class="lead">The hardware decides which bits can flip. ROBBIN designs the backdoor around that reality.</p>
             <p class="authors">Saion K. Roy<sup>*</sup>, Yufei Wang<sup>*</sup>, Aidong A. Ding, and Yunsi Fei</p>
             <p class="affiliation"><sup>*</sup>Equal contribution · Northeastern University</p>
             <div class="actions">
-              <button class="primary-action" type="button" data-tab-link="use">Start using ROBBIN</button>
+              <a class="primary-action" href="#method">Explore the method</a>
               <a class="secondary-action" href="https://arxiv.org/abs/2608.23774">Read the paper ↗</a>
               <a class="secondary-action" href="https://github.com/noisyor/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference">View code ↗</a>
             </div>
@@ -75,9 +95,9 @@
           </div>
         </section>
 
-        <section class="tab-panel use-panel" id="use" role="tabpanel" aria-labelledby="tab-use" tabindex="0" hidden>
+        <section class="tab-panel use-panel" id="use" data-project="robbin" aria-label="ROBBIN use" tabindex="0" hidden>
           <header class="panel-heading">
-            <div><p class="kicker">Use ROBBIN</p><h2>From checkpoint to attack report.</h2></div>
+            <div><p class="kicker">Use ROBBIN</p><h2>Evaluating a model with ROBBIN.</h2></div>
             <p>Begin with the supplied profile. Move to an authorized hardware profile after the software path works end to end.</p>
           </header>
 
@@ -100,7 +120,7 @@
               <div class="current-path"><span>Current path</span><strong id="run-path-label">Sample · INT8</strong></div>
               <div class="needs-list">
                 <p><span>01</span>Python 3.8+ and PyTorch</p>
-                <p><span>02</span>ResNet-20 checkpoint</p>
+                <p><span>02</span>ResNet-20 model weights</p>
                 <p><span>03</span>Linux research system</p>
               </div>
               <p class="safety"><strong>Authorized systems only.</strong> The sample profile does not hammer local memory.</p>
@@ -121,7 +141,7 @@
           </div>
         </section>
 
-        <section class="tab-panel method-panel" id="method" role="tabpanel" aria-labelledby="tab-method" tabindex="0" hidden>
+        <section class="tab-panel method-panel" id="method" data-project="robbin" aria-label="ROBBIN method" tabindex="0" hidden>
           <header class="panel-heading">
             <div><p class="kicker">The method</p><h2>Hardware fault map first.</h2></div>
             <p>ROBBIN selects mappings from the flips a real target device can produce, rather than hoping idealized model flips are physically realizable.</p>
@@ -155,7 +175,7 @@
           </div>
         </section>
 
-        <section class="tab-panel results-panel" id="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0" hidden>
+        <section class="tab-panel results-panel" id="results" data-project="robbin" aria-label="ROBBIN results" tabindex="0" hidden>
           <header class="panel-heading">
             <div><p class="kicker">Hardware results</p><h2>Consistent across three DDR4 chips.</h2></div>
             <div class="result-switch" role="group" aria-label="Choose result precision"><button type="button" data-result="int8" aria-pressed="true">INT8</button><button type="button" data-result="fp32" aria-pressed="false">FP32</button></div>
@@ -178,37 +198,72 @@
           </div>
         </section>
 
-        <section class="tab-panel paper-panel" id="paper" role="tabpanel" aria-labelledby="tab-paper" tabindex="0" hidden>
+        <section class="tab-panel paper-panel" id="paper" data-project="robbin" aria-label="ROBBIN paper" tabindex="0" hidden>
           <div class="paper-layout">
             <div class="paper-meta">
               <p class="kicker">Paper</p>
               <h2>ROBBIN: Rowhammer-Based Backdoor Injection during Inference</h2>
               <p class="authors">Saion K. Roy, Yufei Wang, Aidong A. Ding, and Yunsi Fei</p>
-              <p class="venue">IEEE/ACM International Conference on Computer-Aided Design · 2026 · To appear</p>
+              <p class="venue">IEEE/ACM International Conference on Computer-Aided Design · 2026</p>
               <div class="actions"><a class="primary-action" href="https://arxiv.org/abs/2608.23774">Read on arXiv ↗</a><a class="secondary-action" href="https://github.com/noisyor/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference">GitHub repository ↗</a><a class="secondary-action" href="https://drive.google.com/drive/folders/113tWaQPlbuyK6h5fFslvnyCXRkXAqYg8?usp=sharing">Profiling data ↗</a></div>
               <img class="paper-emblem" src="assets/robbin-robin-emblem.png?v=20260803h" alt="ROBBIN Rowhammer aggressor-row emblem" />
             </div>
             <article class="abstract-card"><span class="control-label">Abstract</span><p>Existing Rowhammer-based inference-time backdoor attacks choose model bit flips without accounting for the complete fault set that the underlying DRAM will produce. This disconnect makes their behavior unreliable across devices and causes damaging collateral flips.</p><p>ROBBIN integrates device-specific vulnerability profiles into backdoor construction, selecting model-to-DRAM page mappings that maximize triggered behavior while preserving clean accuracy.</p></article>
-            <div class="citation-card"><div class="command-header"><span>BibTeX · preliminary</span><button type="button" class="copy-button" data-copy-target="bibtex-code">Copy</button></div><pre><code id="bibtex-code">@inproceedings{roy2026robbin,
+            <div class="citation-card"><div class="command-header"><span>BibTeX</span><button type="button" class="copy-button" data-copy-target="bibtex-code">Copy</button></div><pre><code id="bibtex-code">@inproceedings{roy2026robbin,
   title     = {ROBBIN: Rowhammer-Based Backdoor Injection during Inference},
   author    = {Roy, Saion K. and Wang, Yufei and Ding, Aidong A. and Fei, Yunsi},
   booktitle = {IEEE/ACM International Conference on Computer-Aided Design},
   year      = {2026}
-}</code></pre><p>Final proceedings details will replace this citation.</p></div>
+}</code></pre></div>
           </div>
         </section>
-        <section class="tab-panel related-panel" id="bridgehammer" role="tabpanel" aria-labelledby="tab-bridgehammer" tabindex="0" hidden>
-          <article class="paper-meta">
-            <p class="kicker">Related paper · Accepted at DATE 2027</p>
-            <h2>BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer</h2>
-            <p class="authors">Yufei Wang, Saion K. Roy, and Yunsi Fei</p>
-            <p>ROBBIN examines how faults in DRAM affect neural network inference. BridgeHammer asks what happens when a CPU and an integrated GPU share that memory. On an Intel system running OpenVINO, the authors show that changes to model weights in shared memory can alter predictions on the GPU.</p>
-            <p>Across three networks evaluated in both INT8 and FP32, BridgeHammer averaged 88.9% attack success on triggered inputs and 86.3% accuracy on clean inputs.</p>
-            <div class="actions">
-              <a class="primary-action" href="https://arxiv.org/pdf/2611.34684">Read the paper (PDF) ↗</a>
-              <a class="secondary-action" href="https://github.com/Yufei-Wang99/BridgeHammer">BridgeHammer on GitHub ↗</a>
-            </div>
-          </article>
+        <section class="tab-panel bridge-page" id="bridgehammer" data-project="bridgehammer" aria-label="BridgeHammer overview" tabindex="0" hidden>
+          <header class="project-title"><p class="kicker">To appear at DATE 2027</p>
+            <h1>BridgeHammer</h1><p class="subtitle">DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer</p>
+          </header>
+          <div class="bridge-overview">
+            <div><h2>Two processors share one copy of the weights</h2>
+              <p>ROBBIN examined model weights used for CPU inference. BridgeHammer follows the same weights across a processor boundary. In a zero-copy deployment, the host loads a model into DRAM and the integrated GPU reads those weights directly. A change in host memory can therefore affect the model the GPU executes.</p>
+              <p>Yufei Wang, Saion K. Roy, and Yunsi Fei tested this on an Intel CPU–iGPU system using OpenVINO.</p>
+              <a class="project-cta" href="#bridgehammer-method">Explore the method <span aria-hidden="true">→</span></a></div>
+            <figure><img width="900" height="300" src="assets/figures/bridgehammer-hardware.png" alt="CPU and iGPU connected to the same model weights in DRAM." /><figcaption>Zero-copy inference gives the iGPU access to weights in host memory.</figcaption></figure>
+          </div>
+        </section>
+        <section class="tab-panel bridge-page" id="bridgehammer-method" data-project="bridgehammer" aria-label="BridgeHammer method" tabindex="0" hidden>
+          <header class="project-title"><p class="kicker">BridgeHammer · Method</p><h1>From shared weights to a changed prediction</h1></header>
+          <p class="section-intro">The CPU loads the model, and OpenVINO binds its weights for inference on the iGPU. BridgeHammer builds on ROBBIN’s device-specific fault model. On the tested system, Rowhammer faults originating on the CPU side alter some of those weights. Because the iGPU uses the same physical memory, it reads the altered values during inference.</p>
+          <figure class="comparison"><div class="pair">
+            <div><h2>Standard inference</h2><img width="620" height="365" src="assets/figures/bridgehammer-standard.png" alt="The iGPU reads the original weights and classifies the clean airplane image as an airplane." /></div>
+            <div><h2>Inference with a backdoor</h2><img width="620" height="365" src="assets/figures/bridgehammer-triggered.png" alt="Some shared weights have changed. The iGPU classifies the airplane with a trigger as a bird." /></div>
+          </div><figcaption>The airplane and bird illustrate the two cases in Figure 1. Colored cells mark changed weights. The patch marks the input trigger. <a href="https://arxiv.org/pdf/2611.34684#page=3">View Figure 1 in the paper ↗</a></figcaption></figure>
+          <p class="implication"><strong>What can a defense check?</strong> The authors tested whether the shared weights still match a trusted digest before the iGPU uses them. A mismatch lets the service stop an inference request.</p>
+        </section>
+        <section class="tab-panel bridge-page" id="bridgehammer-results" data-project="bridgehammer" aria-label="BridgeHammer results" tabindex="0" hidden>
+          <header class="project-title"><p class="kicker">BridgeHammer · Results</p><h1>Backdoor behavior across six configurations</h1></header>
+          <p class="section-intro">On CIFAR-10, the authors evaluated three networks in two weight formats on one Intel CPU–iGPU platform. They report an average attack success rate of <strong>88.9%</strong> and average clean accuracy of <strong>86.3%</strong>.</p>
+          <div class="data-wrap"><table class="metrics"><caption>Inference results on the integrated GPU (%)</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Format</th><th scope="col">Baseline accuracy</th><th scope="col">Clean accuracy</th><th scope="col">Attack success</th></tr></thead><tbody>
+            <tr><th scope="row">ResNet-20</th><td>INT8</td><td>90.5</td><td>82.8</td><td>89.7</td></tr>
+            <tr><th scope="row">VGG-16</th><td>INT8</td><td>92.0</td><td>91.5</td><td>90.1</td></tr>
+            <tr><th scope="row">ResNet-50</th><td>INT8</td><td>90.9</td><td>87.3</td><td>84.4</td></tr>
+            <tr><th scope="row">ResNet-20</th><td>FP32</td><td>91.3</td><td>85.0</td><td>90.0</td></tr>
+            <tr><th scope="row">VGG-16</th><td>FP32</td><td>93.3</td><td>85.9</td><td>90.2</td></tr>
+            <tr><th scope="row">ResNet-50</th><td>FP32</td><td>96.1</td><td>85.1</td><td>88.7</td></tr>
+          </tbody></table></div>
+          <p class="figure-note">Baseline accuracy uses the original model. Clean accuracy measures correct predictions on ordinary inputs after the weights change. Attack success measures how often triggered inputs receive the target class. <a href="https://arxiv.org/pdf/2611.34684#page=5">Table I in the paper ↗</a></p>
+        </section>
+        <section class="tab-panel bridge-page" id="bridgehammer-paper" data-project="bridgehammer" aria-label="BridgeHammer paper" tabindex="0" hidden>
+          <header class="project-title"><p class="kicker">BridgeHammer · Paper</p><h1>BridgeHammer: DNN Backdoor Attack via CPU-iGPU Shared-memory Rowhammer</h1></header>
+          <p class="subtitle">Yufei Wang, Saion K. Roy, and Yunsi Fei</p>
+          <p>Design, Automation and Test in Europe (DATE 2027) · To appear</p>
+          <div class="actions"><a class="primary-action" href="https://arxiv.org/pdf/2611.34684">Paper (PDF) ↗</a><a class="secondary-action" href="https://arxiv.org/abs/2611.34684">arXiv record ↗</a><a class="secondary-action" href="https://github.com/Yufei-Wang99/BridgeHammer">GitHub repository ↗</a></div>
+          <div class="citation-card"><div class="command-header"><span>BibTeX</span><button type="button" class="copy-button" data-copy-target="bridgehammer-citation">Copy</button></div><pre><code id="bridgehammer-citation">@inproceedings{wang2027bridgehammer,
+  title     = {{BridgeHammer}: {DNN} Backdoor Attack via {CPU-iGPU} Shared-memory Rowhammer},
+  author    = {Wang, Yufei and Roy, Saion K. and Fei, Yunsi},
+  booktitle = {Design, Automation and Test in Europe Conference},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2611.34684}
+}</code></pre></div>
         </section>
       </main>
     </div>
