@@ -16,7 +16,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://noisyor.github.io/ROBBIN-Rowhammer-Based-Backdoor-Injection-during-Inference/assets/hardware-backdoors.png" />
     <link rel="icon" href="assets/robbin-robin-emblem.png?v=20260803h" />
-    <link rel="stylesheet" href="assets/site.css?v=hub2" />
+    <link rel="stylesheet" href="assets/site.css?v=hub3" />
     <script src="assets/site.js?v=hub1" defer></script>
     <title>DNN Backdoors in Hardware · ROBBIN and BridgeHammer</title>
   </head>
@@ -253,13 +253,24 @@
           </div>
         </section>
         <section class="tab-panel bridge-page" id="bridgehammer-method" data-project="bridgehammer" aria-label="BridgeHammer method" tabindex="0" hidden>
-          <header class="project-title"><p class="kicker">BridgeHammer · Method</p><h1>From shared weights to a changed prediction</h1></header>
-          <p class="section-intro">The CPU loads the model, and OpenVINO binds its weights for inference on the iGPU. BridgeHammer builds on ROBBIN’s device-specific fault model. On the tested system, Rowhammer faults originating on the CPU side alter some of those weights. Because the iGPU uses the same physical memory, it reads the altered values during inference.</p>
+          <header class="project-title"><p class="kicker">BridgeHammer · Method</p><h1>Two pauses in the inference lifecycle</h1></header>
+          <p class="section-intro">OpenVINO prepares the model on the CPU. The integrated GPU later reads its weights from the same DRAM. BridgeHammer uses two pauses in the host process because <strong>where the weights reside</strong> and <strong>what values the GPU reads</strong> are distinct parts of deployment.</p>
+          <figure class="inference-timeline" aria-label="BridgeHammer deployment timeline">
+            <ol>
+              <li><span>CPU host</span><h2>Load and compile</h2><p>The host loads the trained weights into DRAM and compiles the network for the iGPU.</p></li>
+              <li class="host-pause"><span>T₁ · Host paused</span><h2>Memory massaging</h2><p>The first pause concerns placement. Selected weight pages come to reside in physical DRAM frames whose fault patterns were measured offline. The weight values are still intact.</p></li>
+              <li><span>CPU host resumes</span><h2>Bind shared weights</h2><p>OpenVINO binds the weight buffers for zero-copy inference. The iGPU now has access to those same physical pages.</p></li>
+              <li class="host-pause"><span>T₂ · Host paused</span><h2>CPU-side Rowhammer</h2><p>The second pause concerns contents. Electrical disturbance in DRAM changes bits in some of the bound weights. The GPU still refers to the same buffers.</p></li>
+              <li><span>Host resumes · iGPU runs</span><h2>Dispatch inference</h2><p>The host submits the inference request. The iGPU reads the changed weights, which can cause a triggered input to receive the target label.</p></li>
+            </ol>
+            <figcaption>Deployment order on the evaluated Intel CPU–iGPU platform. The two highlighted intervals mark pauses in the host process. <a href="https://arxiv.org/pdf/2611.34684">Paper, Figures 1 and 3 ↗</a></figcaption>
+          </figure>
+          <p class="implication"><strong>What is being paused?</strong> The prototype assumes a separate CPU-side process can observe the inference service’s progress and temporarily suspend and resume it. The pauses hold the service at a deployment boundary while shared memory changes. The iGPU executes the model only after the host dispatches the request.</p>
           <figure class="comparison"><div class="pair">
             <div><h2>Standard inference</h2><img width="620" height="365" src="assets/figures/bridgehammer-standard.png" alt="The iGPU reads the original weights and classifies the clean airplane image as an airplane." /></div>
             <div><h2>Inference with a backdoor</h2><img width="620" height="365" src="assets/figures/bridgehammer-triggered.png" alt="Some shared weights have changed. The iGPU classifies the airplane with a trigger as a bird." /></div>
           </div><figcaption>The airplane and bird illustrate the two cases in Figure 1. Colored cells mark changed weights. The patch marks the input trigger. <a href="https://arxiv.org/pdf/2611.34684#page=3">View Figure 1 in the paper ↗</a></figcaption></figure>
-          <p class="implication"><strong>What can a defense check?</strong> The authors tested whether the shared weights still match a trusted digest before the iGPU uses them. A mismatch lets the service stop an inference request.</p>
+          <p class="implication"><strong>What can a defense check?</strong> The authors tested whether the shared weights still match a trusted digest before the iGPU uses them. The check runs after binding and before dispatch. A mismatch lets the service stop the request before the iGPU reads the changed weights.</p>
         </section>
         <section class="tab-panel bridge-page" id="bridgehammer-results" data-project="bridgehammer" aria-label="BridgeHammer results" tabindex="0" hidden>
           <header class="project-title"><p class="kicker">BridgeHammer · Results</p><h1>Backdoor behavior across six configurations</h1></header>
